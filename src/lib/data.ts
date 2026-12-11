@@ -6,6 +6,8 @@
 export const personalInfo = {
   name: "Saiteja Sangisapu",
   logo: "ST",
+  photo: "/profile.jpg",
+  photoAlt: "Portrait of Saiteja Sangisapu",
   location: "Bengaluru, India",
   status: "Employed · open to opportunities",
   greeting: "Hi, my name is",

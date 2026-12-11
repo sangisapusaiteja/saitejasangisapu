@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import JsonLd from "@/components/shared/JsonLd";
 import { caseStudies, caseStudySlugs } from "@/lib/case-studies";
+import { ogImage } from "@/lib/site";
+import { caseStudySchema } from "@/lib/structured-data";
 
 export function generateStaticParams() {
   return caseStudySlugs.map((slug) => ({ slug }));
@@ -17,9 +20,35 @@ export async function generateMetadata({
 
   if (!study) return {};
 
+  const path = `/projects/${slug}`;
+  const title = `${study.title} — case study`;
+  const stack = study.meta.find((item) => item.label === "Stack")?.value ?? "";
+
   return {
-    title: `${study.title} — case study | Saiteja Sangisapu`,
+    title,
     description: study.summary,
+    keywords: [
+      study.title,
+      "case study",
+      "engineering",
+      ...stack.split("·").map((part) => part.trim()),
+    ].filter(Boolean),
+    alternates: { canonical: path },
+    openGraph: {
+      type: "article",
+      locale: "en_US",
+      url: path,
+      title,
+      description: study.summary,
+      siteName: "Saiteja Sangisapu",
+      images: [ogImage],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description: study.summary,
+      images: [ogImage.url],
+    },
   };
 }
 
@@ -35,6 +64,8 @@ export default async function CaseStudyPage({
 
   return (
     <main id="main" className="wrap pb-24 pt-32">
+      <JsonLd data={caseStudySchema(study)} />
+
       <Link href="/#projects" className="link font-mono text-xs">
         ← back to projects
       </Link>

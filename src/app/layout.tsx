@@ -1,6 +1,14 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { personalInfo } from "@/lib/data";
+import {
+  ogImage,
+  siteDescription,
+  siteKeywords,
+  siteName,
+  siteTitle,
+  siteUrl,
+} from "@/lib/site";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -13,28 +21,52 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: `${personalInfo.name} - ${personalInfo.roles[0]}`,
-  description: `Portfolio of ${personalInfo.name}, a ${personalInfo.roles[0]} specializing in React, Next.js, TypeScript, Node.js, and modern web technologies.`,
-  keywords: [
-    "Full-Stack Developer",
-    "React",
-    "Next.js",
-    "TypeScript",
-    "Node.js",
-    "PostgreSQL",
-    "Web Development",
-  ],
-  authors: [{ name: personalInfo.name }],
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: siteTitle,
+    template: `%s · ${siteName}`,
+  },
+  description: siteDescription,
+  applicationName: siteName,
+  authors: [{ name: personalInfo.name, url: siteUrl }],
+  creator: personalInfo.name,
+  publisher: personalInfo.name,
+  keywords: siteKeywords,
+  category: "technology",
   icons: {
-    icon: [{ url: "/saitejasangisapu.jpg" }],
-    apple: [{ url: "/saitejasangisapu.jpg", sizes: "180x180" }],
-    shortcut: "/saitejasangisapu.jpg",
+    icon: [
+      { url: "/icon.png", type: "image/png", sizes: "192x192" },
+      { url: "/favicon.ico", sizes: "any" },
+    ],
+    apple: [{ url: "/apple-icon.png", type: "image/png", sizes: "180x180" }],
+    shortcut: "/favicon.ico",
+  },
+  manifest: "/manifest.webmanifest",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
   },
   openGraph: {
-    title: `${personalInfo.name} - ${personalInfo.roles[0]}`,
-    description:
-      "Portfolio showcasing modern web applications and full-stack development expertise",
     type: "website",
+    locale: "en_US",
+    url: "/",
+    siteName,
+    title: siteTitle,
+    description: siteDescription,
+    images: [ogImage],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteTitle,
+    description: siteDescription,
+    images: [ogImage.url],
   },
 };
 

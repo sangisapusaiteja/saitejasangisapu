@@ -100,6 +100,22 @@ Edit this file to update:
 
 Place your resume PDF in the `public/` folder as `resume.pdf`.
 
+## SEO & metadata
+
+- `src/lib/site.ts` — canonical URL, title, description, keywords and Open Graph image
+- `src/app/sitemap.ts`, `src/app/robots.ts`, `src/app/manifest.ts` — crawl and install metadata
+- JSON-LD — `Person`, `WebSite` and `ProfilePage` on the home page; `TechArticle` and `BreadcrumbList` on each case study
+- Per-page canonical URLs plus Open Graph and Twitter cards
+- Static social assets in `public/` — `profile.jpg`, `og.jpg`, `icon.png`, `apple-icon.png`
+
+Set the production URL before deploying:
+
+```bash
+NEXT_PUBLIC_SITE_URL=https://your-domain.com
+```
+
+Without it, the site falls back to `https://saitejasangisapu.tejaverse.org`.
+
 ## Build
 
 ```bash

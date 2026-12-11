@@ -60,9 +60,13 @@ export default function Nav() {
         scrolled ? "border-b border-border bg-bg" : "border-b border-transparent"
       }`}
     >
-      <nav className="wrap flex h-16 items-center justify-between">
+      <nav
+        aria-label="Primary"
+        className="wrap flex h-16 items-center justify-between"
+      >
         <a
           href="#top"
+          aria-label={`${personalInfo.name} — back to top`}
           className="font-mono text-sm font-semibold tracking-tight"
         >
           {personalInfo.logo}
@@ -97,6 +101,7 @@ export default function Nav() {
             type="button"
             onClick={() => setOpen((prev) => !prev)}
             aria-expanded={open}
+            aria-controls="mobile-menu"
             aria-label={open ? "Close menu" : "Open menu"}
             className="-mr-2 p-2 text-muted transition-colors hover:text-fg md:hidden"
           >
@@ -106,7 +111,7 @@ export default function Nav() {
       </nav>
 
       {open && (
-        <div className="border-b border-border bg-bg md:hidden">
+        <div id="mobile-menu" className="border-b border-border bg-bg md:hidden">
           <div className="wrap flex flex-col py-2">
             {navItems.map((item, index) => (
               <a

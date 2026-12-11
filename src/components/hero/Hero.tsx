@@ -47,7 +47,7 @@ export default function Hero() {
           </div>
         </Reveal>
 
-        <Reveal delay={0.08}>
+        <Reveal delay={0.08} className="lg:ml-auto lg:max-w-sm">
           <ProfileCard />
         </Reveal>
       </div>
